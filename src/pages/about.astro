@@ -4,6 +4,25 @@ const title = 'About me | Domen Koder';
 const description = "A short summary of Domen Koder's interests.";
 const canonical = 'https://domenkoder.com/about';
 
+const experience = [
+	{
+		role: 'Software Engineer Intern',
+		company: 'El Primero de la Lista S.L.',
+		date: 'Mar 2026 - Apr 2026',
+		location: 'Córdoba, Andalusia, Spain · On-site',
+		description:
+			'Completed through the Erasmus+ program. Developed a full-stack Laravel application for tracking tasks within the company.',
+	},
+	{
+		role: 'System Administrator Intern',
+		company: 'Osnovna šola Franceta Bevka Tolmin',
+		date: 'Feb 2025 - Mar 2025',
+		location: 'Tolmin, Slovenia · On-site',
+		description:
+			'Provided IT support and assisted with system administration, while modernizing a legacy Java application for current Android devices.',
+	},
+];
+
 const interests = [
 	{ icon: '🖥️', label: 'Operating Systems & Linux' },
 	{ icon: '🔧', label: 'Homelabbing & Networking' },
@@ -35,13 +54,42 @@ const interests = [
 			</p>
 		</section>
 
-		<!-- Currently working on / learning -->
+		<!-- Experience -->
 		<section>
 			<h2
 				class="text-xl font-semibold text-white border-b border-slate-600 pb-2 mb-4"
 			>
-				Currently
+				Experience
 			</h2>
+			<div class="space-y-4">
+				{
+					experience.map(({ role, company, date, location, description }) => (
+						<article class="bg-slate-700/60 border border-slate-500/50 rounded-lg p-5 space-y-3">
+							<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
+								<div>
+									<h3 class="text-lg font-semibold text-white">{role}</h3>
+									<p class="text-green-400">{company}</p>
+								</div>
+								<p class="text-sm text-slate-400 sm:text-right">{date}</p>
+							</div>
+							<p class="text-sm text-slate-400">{location}</p>
+							<p class="text-slate-200 leading-relaxed">{description}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- Current focus -->
+		<section>
+			<h2
+				class="text-xl font-semibold text-white border-b border-slate-600 pb-2 mb-4"
+			>
+				Now
+			</h2>
+			<p class="text-slate-300 mb-4">
+				A snapshot of what I’m building and learning at the moment.
+			</p>
 			<ul class="space-y-2 text-slate-200 text-lg">
 				<li>🔨 Building and expanding my homelab</li>
 				<li>📖 Going deeper into low-level programming and OS internals</li>
