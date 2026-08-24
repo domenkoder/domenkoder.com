@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/layout.astro';
+
+const title = 'Contact | Domen Koder';
+const description =
+	'Get in touch with Domen Koder about projects, opportunities, or ideas.';
+const canonical = 'https://domenkoder.com/contact';
+---
+
+<Layout {title} {description} {canonical}>
+	<main class="max-w-2xl mx-auto px-4 sm:px-6 py-10 flex-grow">
+		<section class="space-y-6">
+			<p class="text-green-400 text-sm tracking-widest uppercase font-semibold">
+				Available for work
+			</p>
+			<h1 class="text-4xl sm:text-5xl font-bold text-white">
+				Let’s work together
+			</h1>
+			<p class="text-lg leading-relaxed text-slate-200">
+				I’m available for freelance web projects, collaborations, and software
+				engineering opportunities. Have an idea or need help building something?
+				Send me an email and I’ll get back to you.
+			</p>
+
+			<div class="grid gap-4 sm:grid-cols-2 pt-2">
+				<div
+					class="bg-zinc-700/60 border border-zinc-600/50 rounded-xl p-5 space-y-3"
+				>
+					<p class="text-sm text-slate-400 uppercase tracking-widest">Email</p>
+					<a
+						href="mailto:domen@domenkoder.com"
+						class="block text-white font-semibold break-words hover:text-green-400 transition-colors duration-200"
+					>
+						domen@domenkoder.com
+					</a>
+					<p class="text-sm text-slate-300">
+						Best for project ideas and opportunities.
+					</p>
+				</div>
+				<div
+					class="bg-zinc-700/60 border border-zinc-600/50 rounded-xl p-5 space-y-3"
+				>
+					<p class="text-sm text-slate-400 uppercase tracking-widest">
+						Based in
+					</p>
+					<p class="text-white font-semibold">Slovenia</p>
+					<p class="text-sm text-slate-300">
+						Available for interesting remote collaborations.
+					</p>
+				</div>
+			</div>
+
+			<div class="flex flex-wrap gap-4 pt-2">
+				<a
+					href="mailto:domen@domenkoder.com"
+					class="bg-white text-slate-900 font-semibold px-6 py-3 rounded-lg hover:bg-slate-200 transition-colors duration-200"
+				>
+					Email me
+				</a>
+				<a
+					href="https://github.com/ThatKoalaGuy"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="border border-slate-500 text-slate-200 font-semibold px-6 py-3 rounded-lg hover:border-slate-300 hover:text-white transition-colors duration-200"
+				>
+					GitHub
+				</a>
+			</div>
+		</section>
+	</main>
+</Layout>

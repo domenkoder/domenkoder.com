@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/layout.astro';
-const title = 'Domen Koder | Software Dev';
+const title = 'Portfolio | Domen Koder';
 const description =
 	'Domen Koder is a software engineering student with a passion for web development and Linux. Explore projects and connect online.';
 const canonical = 'https://domenkoder.com/portfolio';
@@ -12,6 +12,7 @@ const projects = [
 		image: '/projects/personal-website.png',
 		alt: 'Personal website project',
 		href: 'https://github.com/ThatKoalaGuy/personal-website',
+		demo: 'https://domenkoder.com/',
 		stack: ['Astro', 'Tailwind CSS'],
 	},
 	{
@@ -20,6 +21,7 @@ const projects = [
 		image: '/projects/pgd-tolmin.si.png',
 		alt: 'Website for the Tolmin Volunteer FD',
 		href: 'https://github.com/ThatKoalaGuy/pgd-tolmin.si',
+		demo: 'https://pgd-tolmin.domen-koder.workers.dev/',
 		stack: ['Astro', 'Tailwind CSS'],
 	},
 	{
@@ -44,6 +46,7 @@ const projects = [
 		image: '/projects/calculator.png',
 		alt: 'Calculator project',
 		href: 'https://github.com/ThatKoalaGuy/Calculator',
+		demo: 'https://thatkoalaguy.github.io/Calculator/',
 		stack: ['HTML', 'CSS', 'JavaScript'],
 	},
 	{
@@ -52,6 +55,7 @@ const projects = [
 		image: '/projects/rps.png',
 		alt: 'Rock Paper Scissors project',
 		href: 'https://github.com/ThatKoalaGuy/RockPaperScissors',
+		demo: 'https://thatkoalaguy.github.io/RockPaperScissors/',
 		stack: ['HTML', 'CSS', 'JavaScript'],
 	},
 ];
@@ -65,37 +69,54 @@ const projects = [
 
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 			{
-				projects.map(({ title, description, image, alt, href, stack }) => (
-					<a
-						href={href}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="group flex flex-col bg-zinc-700/60 border border-zinc-600/50 rounded-xl overflow-hidden shadow-lg hover:border-zinc-400/50 hover:shadow-zinc-700/30 hover:-translate-y-1 transition-all duration-300"
-					>
-						<div class="aspect-[3/2] overflow-hidden">
-							<img
-								src={image}
-								alt={alt}
-								class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-							/>
-						</div>
-						<div class="flex flex-col gap-3 p-4 flex-grow">
-							<h2 class="text-white font-semibold text-lg leading-snug">
-								{title}
-							</h2>
-							<p class="text-slate-300 text-sm leading-relaxed flex-grow">
-								{description}
-							</p>
-							<ul class="flex flex-wrap gap-2">
-								{stack.map((tech) => (
-									<li class="bg-slate-700/60 border border-slate-500/50 text-slate-200 text-xs font-medium px-3 py-1 rounded-full">
-										{tech}
-									</li>
-								))}
-							</ul>
-						</div>
-					</a>
-				))
+				projects.map(
+					({ title, description, image, alt, href, demo, stack }) => (
+						<article class="group flex flex-col bg-zinc-700/60 border border-zinc-600/50 rounded-xl overflow-hidden shadow-lg hover:border-zinc-400/50 hover:shadow-zinc-700/30 hover:-translate-y-1 transition-all duration-300">
+							<div class="aspect-[3/2] overflow-hidden">
+								<img
+									src={image}
+									alt={alt}
+									class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+								/>
+							</div>
+							<div class="flex flex-col gap-3 p-4 flex-grow">
+								<h2 class="text-white font-semibold text-lg leading-snug">
+									{title}
+								</h2>
+								<p class="text-slate-300 text-sm leading-relaxed flex-grow">
+									{description}
+								</p>
+								<ul class="flex flex-wrap gap-2">
+									{stack.map((tech) => (
+										<li class="bg-slate-700/60 border border-slate-500/50 text-slate-200 text-xs font-medium px-3 py-1 rounded-full">
+											{tech}
+										</li>
+									))}
+								</ul>
+								<div class="flex flex-wrap gap-3 pt-2 mt-auto">
+									{demo && (
+										<a
+											href={demo}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="bg-green-400 text-zinc-900 font-semibold px-3 py-2 rounded-lg hover:bg-green-300 transition-colors duration-200"
+										>
+											Live demo
+										</a>
+									)}
+									<a
+										href={href}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="border border-slate-500 text-slate-200 font-semibold px-3 py-2 rounded-lg hover:border-slate-300 hover:text-white transition-colors duration-200"
+									>
+										Source code
+									</a>
+								</div>
+							</div>
+						</article>
+					),
+				)
 			}
 		</div>
 	</main>

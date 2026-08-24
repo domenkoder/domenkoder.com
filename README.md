@@ -12,15 +12,14 @@ My personal portfolio website — built with Astro and Tailwind CSS.
 
 ## Pages
 
-| Route        | Description                           |
-| ------------ | ------------------------------------- |
-| `/`          | Landing page                          |
-| `/portfolio` | Projects showcase                     |
-| `/skills`    | Technical and soft skills             |
-| `/uses`      | Hardware, software, and homelab setup |
-| `/about`     | About me                              |
-| `/blog`      | Blog posts written in MDX             |
-| `/404`       | Custom 404 page                       |
+| Route        | Description               |
+| ------------ | ------------------------- |
+| `/`          | Landing page              |
+| `/portfolio` | Projects showcase         |
+| `/skills`    | Technical and soft skills |
+| `/about`     | About me                  |
+| `/blog`      | Blog posts written in MDX |
+| `/404`       | Custom 404 page           |
 
 ## Deployment
 
