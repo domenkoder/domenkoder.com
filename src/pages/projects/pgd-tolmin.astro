@@ -1,29 +1,32 @@
 ---
 import Layout from '../../layouts/layout.astro';
+import { ui, type Locale } from '../../i18n/ui';
 
-const title = 'PGD Tolmin | Domen Koder';
-const description =
-	'A case study of the PGD Tolmin website built by Domen Koder.';
-const canonical = 'https://domenkoder.com/projects/pgd-tolmin';
+const isSlovenian = Astro.url.pathname.startsWith('/sl');
+const locale = (isSlovenian ? 'sl' : 'en') as Locale;
+const text = ui[locale].project;
+const title = text.title;
+const description = text.description;
+const canonical = `https://domenkoder.com${isSlovenian ? '/sl' : ''}/projects/pgd-tolmin`;
+const portfolioHref = `${isSlovenian ? '/sl' : ''}/portfolio`;
 ---
 
 <Layout {title} {description} {canonical}>
 	<main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-10">
 		<a
-			href="/portfolio"
+			href={portfolioHref}
 			class="text-slate-300 hover:text-white transition-colors duration-200"
 		>
-			← Back to projects
+			← {text.back}
 		</a>
 
 		<header class="space-y-5 max-w-3xl">
 			<p class="text-green-400 text-sm tracking-widest uppercase font-semibold">
-				Case study · Live project
+				{text.label}
 			</p>
 			<h1 class="text-4xl sm:text-6xl font-bold text-white">PGD Tolmin</h1>
 			<p class="text-xl leading-relaxed text-slate-200">
-				A public-facing website for the Tolmin Volunteer Fire Department, built
-				to make department information and resources easier to find.
+				{text.descriptionText}
 			</p>
 		</header>
 
@@ -40,60 +43,71 @@ const canonical = 'https://domenkoder.com/projects/pgd-tolmin';
 		<div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
 			<div class="space-y-8">
 				<section class="space-y-3">
-					<h2 class="text-2xl font-semibold text-white">Project overview</h2>
+					<h2 class="text-2xl font-semibold text-white">
+						{text.overview}
+					</h2>
 					<p class="text-slate-300 leading-relaxed">
-						The goal was to create a clear and accessible online presence for
-						the Tolmin Volunteer Fire Department. The site presents the
-						organization and its information in a responsive interface that
-						works across screen sizes.
+						{text.body.overview}
 					</p>
 				</section>
 
 				<section class="space-y-3">
-					<h2 class="text-2xl font-semibold text-white">My contribution</h2>
+					<h2 class="text-2xl font-semibold text-white">
+						{text.contribution}
+					</h2>
 					<p class="text-slate-300 leading-relaxed">
-						I designed and built the website, organized the page structure, and
-						implemented the responsive frontend. The project is deployed as a
-						live website.
+						{text.body.contribution}
 					</p>
 				</section>
 
 				<section class="space-y-3">
-					<h2 class="text-2xl font-semibold text-white">What I worked on</h2>
+					<h2 class="text-2xl font-semibold text-white">
+						{text.workedOn}
+					</h2>
 					<ul class="list-disc space-y-2 pl-5 text-slate-300 leading-relaxed">
 						<li>
-							Structured the site so important department information is easy to
-							navigate.
+							{text.body.workedOn[0]}
 						</li>
-						<li>Built responsive layouts for desktop and mobile screens.</li>
 						<li>
-							Created a maintainable static site with Astro and Tailwind CSS.
+							{text.body.workedOn[1]}
 						</li>
-						<li>Deployed the finished site to Cloudflare Workers.</li>
+						<li>
+							{text.body.workedOn[2]}
+						</li>
+						<li>
+							{text.body.workedOn[3]}
+						</li>
 					</ul>
 				</section>
 
 				<section class="space-y-3">
-					<h2 class="text-2xl font-semibold text-white">How I approached it</h2>
+					<h2 class="text-2xl font-semibold text-white">
+						{text.approach}
+					</h2>
 					<ol
 						class="list-decimal space-y-2 pl-5 text-slate-300 leading-relaxed"
 					>
-						<li>Organized the department's content and page structure.</li>
 						<li>
-							Built the layouts and components with Astro and Tailwind CSS.
+							{text.body.approach[0]}
 						</li>
-						<li>Checked the responsive presentation across screen sizes.</li>
-						<li>Deployed the completed site and connected it to a live URL.</li>
+						<li>
+							{text.body.approach[1]}
+						</li>
+						<li>
+							{text.body.approach[2]}
+						</li>
+						<li>
+							{text.body.approach[3]}
+						</li>
 					</ol>
 				</section>
 
 				<section class="space-y-3">
-					<h2 class="text-2xl font-semibold text-white">Technical focus</h2>
+					<h2 class="text-2xl font-semibold text-white">
+						{text.technical}
+					</h2>
 					<p class="text-slate-300 leading-relaxed">
-						The site uses Astro's static output for a lightweight deployment,
-						with Tailwind CSS providing consistent responsive styling. Keeping
-						the project focused and component-based makes future content updates
-						easier to manage.
+						{text.body.technical}
 					</p>
 				</section>
 			</div>
@@ -103,7 +117,7 @@ const canonical = 'https://domenkoder.com/projects/pgd-tolmin';
 			>
 				<div class="space-y-2">
 					<h2 class="text-sm text-slate-400 uppercase tracking-widest">
-						Stack
+						{text.stack}
 					</h2>
 					<ul class="flex flex-wrap gap-2">
 						<li
@@ -120,21 +134,21 @@ const canonical = 'https://domenkoder.com/projects/pgd-tolmin';
 				</div>
 				<div class="space-y-2">
 					<h2 class="text-sm text-slate-400 uppercase tracking-widest">
-						Status
+						{text.status}
 					</h2>
-					<p class="text-green-300 font-semibold">Live</p>
+					<p class="text-green-300 font-semibold">{text.statusValue}</p>
 				</div>
 				<div class="space-y-2">
 					<h2 class="text-sm text-slate-400 uppercase tracking-widest">
-						Project type
+						{text.projectType}
 					</h2>
-					<p class="text-slate-200">Organization website</p>
+					<p class="text-slate-200">{text.projectTypeValue}</p>
 				</div>
 				<div class="space-y-2">
 					<h2 class="text-sm text-slate-400 uppercase tracking-widest">
-						Deployment
+						{text.deployment}
 					</h2>
-					<p class="text-slate-200">Cloudflare Workers</p>
+					<p class="text-slate-200">{text.deploymentValue}</p>
 				</div>
 				<div class="flex flex-col gap-3 pt-2">
 					<a
@@ -143,7 +157,7 @@ const canonical = 'https://domenkoder.com/projects/pgd-tolmin';
 						rel="noopener noreferrer"
 						class="bg-green-400 text-zinc-900 text-center font-semibold px-4 py-2 rounded-lg hover:bg-green-300 transition-colors duration-200"
 					>
-						View live site
+						{text.viewLive}
 					</a>
 					<a
 						href="https://github.com/ThatKoalaGuy/pgd-tolmin.si"
@@ -151,7 +165,7 @@ const canonical = 'https://domenkoder.com/projects/pgd-tolmin';
 						rel="noopener noreferrer"
 						class="border border-slate-500 text-slate-200 text-center font-semibold px-4 py-2 rounded-lg hover:border-slate-300 hover:text-white transition-colors duration-200"
 					>
-						View source code
+						{text.viewSource}
 					</a>
 				</div>
 			</aside>

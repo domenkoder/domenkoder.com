@@ -1,31 +1,35 @@
 ---
 import Layout from '../layouts/layout.astro';
-const title = 'Skills | Domen Koder';
-const description = "Learn about Domen Koder's skills as a software developer.";
-const canonical = 'https://domenkoder.com/skills';
+import { ui, type Locale } from '../i18n/ui';
+const isSlovenian = Astro.url.pathname.startsWith('/sl');
+const locale = (isSlovenian ? 'sl' : 'en') as Locale;
+const text = ui[locale].skills;
+const title = text.title;
+const description = text.description;
+const canonical = `https://domenkoder.com${isSlovenian ? '/sl' : ''}/skills`;
 const skills = {
 	languages: [
 		{
 			name: 'HTML & CSS',
-			level: 'Advanced',
+			level: text.levels.advanced,
 			color: 'text-emerald-400',
 			bg: 'bg-emerald-950/60 border border-emerald-800/50',
 		},
 		{
 			name: 'JavaScript / TypeScript',
-			level: 'Advanced',
+			level: text.levels.advanced,
 			color: 'text-emerald-400',
 			bg: 'bg-emerald-950/60 border border-emerald-800/50',
 		},
 		{
 			name: 'Java',
-			level: 'Intermediate',
+			level: text.levels.intermediate,
 			color: 'text-yellow-400',
 			bg: 'bg-yellow-950/60 border border-yellow-800/50',
 		},
 		{
 			name: 'C++',
-			level: 'Basic',
+			level: text.levels.basic,
 			color: 'text-slate-300',
 			bg: 'bg-slate-800/60 border border-slate-600/50',
 		},
@@ -44,26 +48,15 @@ const skills = {
 			bg: 'bg-sky-950/60 border border-sky-800/50 text-sky-200',
 		},
 	],
-	tools: [
-		'Git & GitHub',
-		'Linux / WSL',
-		'Docker',
-		'Hyper-V',
-		'Networking',
-		'Cloudflare',
-	],
-	spoken: [
-		{ lang: 'Slovenian', level: 'Native' },
-		{ lang: 'English', level: 'C1' },
-		{ lang: 'German', level: 'A2' },
-	],
+	tools: text.tools,
+	spoken: text.spoken,
 };
 ---
 
 <Layout {title} {description} {canonical}>
 	<main class="max-w-4xl mx-auto flex-grow px-4 sm:px-0 py-10 space-y-12">
 		<h1 class="text-4xl sm:text-5xl font-bold text-center text-white pb-2">
-			My Skills
+			{text.heading}
 		</h1>
 
 		<!-- Programming Languages -->
@@ -71,7 +64,7 @@ const skills = {
 			<h2
 				class="text-xl font-semibold mb-4 text-white border-b border-slate-600 pb-2"
 			>
-				Programming Languages
+				{text.sections.programming}
 			</h2>
 			<ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 				{
@@ -92,7 +85,7 @@ const skills = {
 			<h2
 				class="text-xl font-semibold mb-4 text-white border-b border-slate-600 pb-2"
 			>
-				Frameworks & Libraries
+				{text.sections.frameworks}
 			</h2>
 			<ul class="flex flex-wrap gap-2">
 				{
@@ -110,7 +103,7 @@ const skills = {
 			<h2
 				class="text-xl font-semibold mb-4 text-white border-b border-slate-600 pb-2"
 			>
-				Tools & Platforms
+				{text.sections.tools}
 			</h2>
 			<ul class="flex flex-wrap gap-2">
 				{
@@ -128,7 +121,7 @@ const skills = {
 			<h2
 				class="text-xl font-semibold mb-4 text-white border-b border-slate-600 pb-2"
 			>
-				Languages
+				{text.sections.languages}
 			</h2>
 			<ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 				{

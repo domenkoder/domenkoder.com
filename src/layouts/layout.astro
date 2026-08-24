@@ -2,10 +2,12 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+const locale =
+	Astro.props.lang ?? (Astro.url.pathname.startsWith('/sl') ? 'sl' : 'en');
 const { title, description, canonical } = Astro.props;
 ---
 
-<html lang="en">
+<html lang={locale}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />

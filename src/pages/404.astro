@@ -1,7 +1,10 @@
 ---
 import Layout from '../layouts/layout.astro';
-const title = 'Page Not Found | Domen Koder';
-const description = "Oops! The page you're looking for doesn't exist.";
+import { ui, type Locale } from '../i18n/ui';
+const isSlovenian = Astro.url.pathname.startsWith('/sl');
+const locale = (isSlovenian ? 'sl' : 'en') as Locale;
+const text = ui[locale].notFound;
+const { title, description } = text;
 ---
 
 <Layout {title} {description}>
@@ -9,15 +12,17 @@ const description = "Oops! The page you're looking for doesn't exist.";
 		class="flex flex-col justify-center items-center text-center min-h-[calc(100vh-13rem)] px-4 space-y-4"
 	>
 		<h1 class="text-9xl font-bold text-green">404</h1>
-		<p class="text-4xl sm:text-5xl text-white">Page not found</p>
+		<p class="text-4xl sm:text-5xl text-white">
+			{text.heading}
+		</p>
 		<p class="text-2xl sm:text-3xl text-zinc-400">
-			The page ran away. Probably scared of your code ;)
+			{text.message}
 		</p>
 		<a
-			href="/"
+			href={isSlovenian ? '/sl' : '/'}
 			class="text-green-400 hover:text-white transition-colors duration-200 text-xl sm:text-2xl"
 		>
-			Go back home
+			{text.home}
 		</a>
 	</main>
 </Layout>

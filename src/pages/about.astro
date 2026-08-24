@@ -1,56 +1,31 @@
 ---
 import Layout from '../layouts/layout.astro';
-const title = 'About me | Domen Koder';
-const description = "A short summary of Domen Koder's interests.";
-const canonical = 'https://domenkoder.com/about';
+import { ui, type Locale } from '../i18n/ui';
+const isSlovenian = Astro.url.pathname.startsWith('/sl');
+const locale = (isSlovenian ? 'sl' : 'en') as Locale;
+const text = ui[locale].about;
+const title = text.title;
+const description = text.description;
+const canonical = `https://domenkoder.com${isSlovenian ? '/sl' : ''}/about`;
 
-const experience = [
-	{
-		role: 'Software Engineer Intern',
-		company: 'El Primero de la Lista S.L.',
-		date: 'Mar 2026 - Apr 2026',
-		location: 'Córdoba, Andalusia, Spain · On-site',
-		description:
-			'Completed through the Erasmus+ program. Developed a full-stack Laravel application for tracking tasks within the company.',
-	},
-	{
-		role: 'System Administrator Intern',
-		company: 'Osnovna šola Franceta Bevka Tolmin',
-		date: 'Feb 2025 - Mar 2025',
-		location: 'Tolmin, Slovenia · On-site',
-		description:
-			'Provided IT support and assisted with system administration, while modernizing a legacy Java application for current Android devices.',
-	},
-];
+const experience = [0, 1];
 
-const interests = [
-	{ icon: '🖥️', label: 'Operating Systems & Linux' },
-	{ icon: '🔧', label: 'Homelabbing & Networking' },
-	{ icon: '⚙️', label: 'Low-level & Open Source' },
-	{ icon: '🚒', label: 'Firefighting' },
-	{ icon: '🎮', label: 'Gaming' },
-	{ icon: '🌍', label: 'Language Learning' },
-];
+const interests = ['🖥️', '🔧', '⚙️', '🚒', '📚', '🌍'];
 ---
 
 <Layout {title} {description} {canonical}>
 	<main class="flex-grow max-w-4xl mx-auto px-6 py-10 space-y-12">
 		<h1 class="text-4xl sm:text-5xl font-bold text-center text-white">
-			About Me
+			{text.heading}
 		</h1>
 
 		<!-- Intro -->
 		<section class="space-y-4 text-lg leading-relaxed text-slate-200">
 			<p>
-				Hi, I'm Domen — a developer from Slovenia 🇸🇮. I started out with HTML,
-				CSS, and JavaScript, and gradually went deeper: Java, TypeScript, C++,
-				Linux, and eventually the infrastructure layer — networking, self-hosted
-				services, and edge computing with Cloudflare.
+				{text.intro[0]}
 			</p>
 			<p>
-				I'm drawn to understanding how things actually work, not just how to use
-				them. That means poking at operating systems, reading about low-level
-				internals, and building projects that push past tutorials.
+				{text.intro[1]}
 			</p>
 		</section>
 
@@ -59,16 +34,18 @@ const interests = [
 			<h2
 				class="text-xl font-semibold text-white border-b border-slate-600 pb-2 mb-4"
 			>
-				Education
+				{text.sections.education}
 			</h2>
 			<article
 				class="bg-slate-700/60 border border-slate-500/50 rounded-lg p-5 space-y-2"
 			>
 				<h3 class="text-lg font-semibold text-white">
-					Tehnik računalništva (SSI)
+					{text.education.degree}
 				</h3>
-				<p class="text-green-400">Šolski center Nova Gorica (ŠCNG)</p>
-				<p class="text-slate-200">Fourth-year student</p>
+				<p class="text-green-400">{text.education.school}</p>
+				<p class="text-slate-200">
+					{text.student}
+				</p>
 			</article>
 		</section>
 
@@ -77,21 +54,32 @@ const interests = [
 			<h2
 				class="text-xl font-semibold text-white border-b border-slate-600 pb-2 mb-4"
 			>
-				Experience
+				{text.sections.experience}
 			</h2>
 			<div class="space-y-4">
 				{
-					experience.map(({ role, company, date, location, description }) => (
+					experience.map((index) => (
 						<article class="bg-slate-700/60 border border-slate-500/50 rounded-lg p-5 space-y-3">
 							<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
 								<div>
-									<h3 class="text-lg font-semibold text-white">{role}</h3>
-									<p class="text-green-400">{company}</p>
+									<h3 class="text-lg font-semibold text-white">
+										{text.experienceRoles[index]}
+									</h3>
+									<p class="text-sm text-slate-400">
+										{text.experienceTypes[index]}
+									</p>
+									<p class="text-green-400">
+										{text.experienceCompanies[index]}
+									</p>
 								</div>
-								<p class="text-sm text-slate-400 sm:text-right">{date}</p>
+								<p class="text-sm text-slate-400 sm:text-right">
+									{text.experienceDates[index]}
+								</p>
 							</div>
-							<p class="text-sm text-slate-400">{location}</p>
-							<p class="text-slate-200 leading-relaxed">{description}</p>
+							<p class="text-sm text-slate-400">{text.locations[index]}</p>
+							<p class="text-slate-200 leading-relaxed">
+								{text.experienceDescriptions[index]}
+							</p>
 						</article>
 					))
 				}
@@ -103,15 +91,21 @@ const interests = [
 			<h2
 				class="text-xl font-semibold text-white border-b border-slate-600 pb-2 mb-4"
 			>
-				Now
+				{text.sections.now}
 			</h2>
 			<p class="text-slate-300 mb-4">
-				A snapshot of what I’m building and learning at the moment.
+				{text.nowIntro}
 			</p>
 			<ul class="space-y-2 text-slate-200 text-lg">
-				<li>🔨 Building and expanding my homelab</li>
-				<li>📖 Going deeper into low-level programming and OS internals</li>
-				<li>🌍 Improving my German (currently A2)</li>
+				<li>
+					{text.now[0]}
+				</li>
+				<li>
+					{text.now[1]}
+				</li>
+				<li>
+					{text.now[2]}
+				</li>
 			</ul>
 		</section>
 
@@ -120,14 +114,14 @@ const interests = [
 			<h2
 				class="text-xl font-semibold text-white border-b border-slate-600 pb-2 mb-4"
 			>
-				Interests
+				{text.sections.interests}
 			</h2>
 			<ul class="grid grid-cols-2 sm:grid-cols-3 gap-3">
 				{
-					interests.map(({ icon, label }) => (
+					interests.map((icon, index) => (
 						<li class="flex items-center gap-3 bg-slate-700/60 border border-slate-500/50 rounded-lg px-4 py-3 text-slate-100 text-sm font-medium">
 							<span class="text-xl">{icon}</span>
-							{label}
+							{text.interestItems[index]}
 						</li>
 					))
 				}

@@ -1,12 +1,21 @@
 ---
+const locale = Astro.url.pathname.startsWith('/sl') ? 'sl' : 'en';
+import { ui, type Locale } from '../i18n/ui';
+const prefix = locale === 'sl' ? '/sl' : '';
+const labels = ui[locale as Locale].nav;
 const navLinks = [
-	{ href: '/blog', label: 'Blog' },
-	{ href: '/portfolio', label: 'Portfolio' },
-	{ href: '/skills', label: 'Skills' },
-	{ href: '/about', label: 'About me' },
-	{ href: '/contact', label: 'Contact' },
+	// { href: `${prefix}/blog`, label: labels.blog },
+	{ href: `${prefix}/portfolio`, label: labels.portfolio },
+	{ href: `${prefix}/skills`, label: labels.skills },
+	{ href: `${prefix}/about`, label: labels.about },
+	{ href: `${prefix}/contact`, label: labels.contact },
 ];
+const language = locale === 'sl' ? 'EN 🇬🇧' : 'SL 🇸🇮';
 const currentPath = Astro.url.pathname;
+const languageHref =
+	locale === 'sl'
+		? currentPath.replace(/^\/sl(?=\/|$)/, '') || '/'
+		: `/sl${currentPath === '/' ? '' : currentPath}`;
 ---
 
 <nav
@@ -15,14 +24,14 @@ const currentPath = Astro.url.pathname;
 >
 	<div class="max-w-7xl mx-auto flex justify-between items-center">
 		<a
-			href="/"
+			href={prefix || '/'}
 			class="text-2xl font-bold text-green-400 hover:text-white transition-colors duration-200"
 		>
 			Domen Koder
 		</a>
 
 		<!-- Desktop links -->
-		<div class="hidden md:flex space-x-6">
+		<div class="hidden md:flex items-center space-x-6">
 			{
 				navLinks.map(({ href, label }) => (
 					<a
@@ -37,6 +46,13 @@ const currentPath = Astro.url.pathname;
 					</a>
 				))
 			}
+			<a
+				href={languageHref}
+				data-language-toggle
+				class="border border-green-400/70 px-3 py-1 rounded-md text-sm text-green-400 hover:bg-green-400 hover:text-zinc-900 transition-colors duration-200"
+			>
+				{language}
+			</a>
 		</div>
 
 		<!-- Mobile menu button -->
@@ -84,11 +100,46 @@ const currentPath = Astro.url.pathname;
 					</a>
 				))
 			}
+			<a
+				href={languageHref}
+				data-language-toggle
+				class="px-3 py-2 rounded-lg text-green-400 hover:text-white hover:bg-slate-700/30"
+			>
+				{language}
+			</a>
 		</div>
 	</div>
 </nav>
 
 <script>
+	const savedLanguage = localStorage.getItem('language');
+	const isSlovenianPath = window.location.pathname.startsWith('/sl');
+
+	if (savedLanguage === 'sl' && !isSlovenianPath) {
+		const slPath =
+			window.location.pathname === '/'
+				? '/sl'
+				: `/sl${window.location.pathname}`;
+		window.location.replace(slPath);
+	} else if (savedLanguage === 'en' && isSlovenianPath) {
+		const englishPath =
+			window.location.pathname.replace(/^\/sl(?=\/|$)/, '') || '/';
+		window.location.replace(englishPath);
+	}
+
+	document
+		.querySelectorAll<HTMLAnchorElement>('[data-language-toggle]')
+		.forEach((toggle) => {
+			toggle.addEventListener('click', (event) => {
+				event.preventDefault();
+				const href = toggle.getAttribute('href');
+				const language = href?.startsWith('/sl') ? 'sl' : 'en';
+				localStorage.setItem('language', language);
+				document.cookie = `language=${language}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax`;
+				if (href) window.location.replace(href);
+			});
+		});
+
 	const menuButton = document.getElementById('menuButton');
 	const mobileMenu = document.getElementById('mobileMenu');
 	const menuIcon = document.getElementById('menuIcon');

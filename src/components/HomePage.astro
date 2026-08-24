@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/layout.astro';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = ui[locale].home;
+const isSlovenian = locale === 'sl';
+const { title, description } = text;
+const routePrefix = isSlovenian ? '/sl' : '';
+---
+
+<Layout lang={locale} {title} {description}>
+	<main class="flex justify-center items-center min-h-[calc(87svh-5rem)] p-4">
+		<div class="max-w-3xl space-y-6">
+			<p class="text-slate-400 text-lg tracking-widest uppercase">
+				{text.basedIn}
+			</p>
+			<h1 class="text-6xl sm:text-9xl font-bold text-green -ml-2">
+				{text.greeting}
+			</h1>
+			<h2 class="text-2xl sm:text-4xl text-slate-300 leading-snug">
+				{text.intro}
+			</h2>
+			<p class="text-lg text-green-400 font-semibold">{text.availability}</p>
+			<div class="flex flex-wrap gap-4 pt-2">
+				<a
+					href={`${routePrefix}/portfolio`}
+					class="bg-white text-slate-900 font-semibold px-6 py-3 rounded-lg hover:bg-slate-200 transition-colors duration-200"
+				>
+					{text.projects}
+				</a>
+				<a
+					href={`${routePrefix}/contact`}
+					class="border border-green-400 text-green-400 font-semibold px-6 py-3 rounded-lg hover:bg-green-400 hover:text-zinc-900 transition-colors duration-200"
+				>
+					{text.work}
+				</a>
+				<a
+					href="https://github.com/ThatKoalaGuy"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="border border-slate-500 text-slate-200 font-semibold px-6 py-3 rounded-lg hover:border-slate-300 hover:text-white transition-colors duration-200"
+				>
+					GitHub
+				</a>
+			</div>
+			<p class="text-slate-400">
+				{text.emailPrompt}{' '}
+				<a
+					href="mailto:domen@domenkoder.com"
+					class="text-slate-200 underline decoration-slate-500 underline-offset-4 hover:text-green-400 transition-colors duration-200"
+				>
+					domen@domenkoder.com
+				</a>
+			</p>
+		</div>
+	</main>
+</Layout>

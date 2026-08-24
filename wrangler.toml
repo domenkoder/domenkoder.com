@@ -1,5 +1,7 @@
 name = "domenkoder"
+main = "src/worker.ts"
 compatibility_date = "2025-09-05"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
