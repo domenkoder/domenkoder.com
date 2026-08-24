@@ -25,6 +25,7 @@ const projects = [
 		alt: 'Website for the Tolmin Volunteer FD',
 		href: 'https://github.com/ThatKoalaGuy/pgd-tolmin.si',
 		demo: 'https://pgd-tolmin.domen-koder.workers.dev/',
+		caseStudy: '/projects/pgd-tolmin',
 		status: 'Live',
 		stack: ['Astro', 'Tailwind CSS'],
 	},
@@ -133,6 +134,12 @@ const featuredProject = projects[1];
 					}
 				</ul>
 				<div class="flex flex-wrap gap-3 pt-2 mt-auto">
+					<a
+						href={featuredProject.caseStudy}
+						class="bg-white text-zinc-900 font-semibold px-4 py-2 rounded-lg hover:bg-slate-200 transition-colors duration-200"
+					>
+						Case study
+					</a>
 					<a
 						href={featuredProject.demo}
 						target="_blank"
