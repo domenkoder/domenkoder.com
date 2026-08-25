@@ -2,6 +2,12 @@ interface Env {
 	ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
 
+type CloudflareRequest = Request & {
+	cf?: {
+		country?: string;
+	};
+};
+
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const url = new URL(request.url);
@@ -9,7 +15,8 @@ export default {
 		const languageCookie = cookies
 			.split(';')
 			.map((cookie) => cookie.trim().split('=') as [string, string])
-			.find(([name]) => name === 'language')?.[1];
+			.find(([name]) => name === 'language')?.[1]
+			?.toLowerCase();
 		const prefersSlovenian = languageCookie === 'sl';
 		const hasLanguageChoice =
 			languageCookie === 'sl' || languageCookie === 'en';
@@ -19,9 +26,13 @@ export default {
 		}
 
 		if (!hasLanguageChoice && url.pathname === '/') {
-			const country = request.headers.get('CF-IPCountry');
+			const countryFromCf = (request as CloudflareRequest).cf?.country;
+			const countryFromHeader = request.headers.get('cf-ipcountry');
+			const country = (countryFromCf ?? countryFromHeader ?? '').toUpperCase();
+			const acceptLanguage =
+				request.headers.get('accept-language')?.toLowerCase() ?? '';
 
-			if (country === 'SI') {
+			if (country === 'SI' || acceptLanguage.includes('sl')) {
 				return Response.redirect(`${url.origin}/sl`, 302);
 			}
 		}
