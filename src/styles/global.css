@@ -1,14 +1,19 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
 @plugin "@tailwindcss/typography";
 
-@font-face {
-	font-family: 'Tomorrow';
-	font-style: normal;
-	font-weight: 500;
-	font-display: swap;
-	src: url('/fonts/Tomorrow-Medium.ttf') format('truetype');
+@theme {
+	--font-heading: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+	/* Re-skin the existing utility classes site-wide (bg-zinc-800, text-green-400) */
+	--color-zinc-800: #0b0f0e;
+	--color-green-400: #3ddc97;
+	--color-green-300: #7ae8b9;
 }
 
-@theme {
-	--font-heading: 'Tomorrow', sans-serif;
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 }

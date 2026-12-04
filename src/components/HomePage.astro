@@ -8,55 +8,112 @@ interface Props {
 
 const { locale } = Astro.props;
 const text = ui[locale].home;
-const isSlovenian = locale === 'sl';
 const { title, description } = text;
-const routePrefix = isSlovenian ? '/sl' : '';
+const routePrefix = locale === 'sl' ? '/sl' : '';
+const projectDescription = ui[locale].portfolio.projectDescriptions[1];
 ---
 
 <Layout lang={locale} {title} {description}>
-	<main class="flex justify-center items-center min-h-[calc(87svh-5rem)] p-4">
-		<div class="max-w-3xl space-y-6">
-			<p class="text-slate-400 text-lg tracking-widest uppercase">
-				{text.basedIn}
-			</p>
-			<h1 class="text-6xl sm:text-9xl font-bold text-green -ml-2">
-				{text.greeting}
-			</h1>
-			<h2 class="text-2xl sm:text-4xl text-slate-300 leading-snug">
-				{text.intro}
-			</h2>
-			<p class="text-lg text-green-400 font-semibold">{text.availability}</p>
-			<div class="flex flex-wrap gap-4 pt-2">
-				<a
-					href={`${routePrefix}/portfolio`}
-					class="bg-white text-slate-900 font-semibold px-6 py-3 rounded-lg hover:bg-slate-200 transition-colors duration-200"
+	<main class="mx-auto max-w-6xl px-6 sm:px-8">
+		<section
+			class="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24"
+		>
+			<div class="space-y-7">
+				<p class="font-mono text-sm tracking-[0.12em] text-slate-400 uppercase">
+					// {text.basedIn}
+				</p>
+				<h1
+					class="text-5xl leading-[1.05] font-bold text-slate-100 sm:text-6xl"
 				>
-					{text.projects}
-				</a>
-				<a
-					href={`${routePrefix}/contact`}
-					class="border border-green-400 text-green-400 font-semibold px-6 py-3 rounded-lg hover:bg-green-400 hover:text-zinc-900 transition-colors duration-200"
-				>
-					{text.work}
-				</a>
-				<a
-					href="https://github.com/domenkoder"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="border border-slate-500 text-slate-200 font-semibold px-6 py-3 rounded-lg hover:border-slate-300 hover:text-white transition-colors duration-200"
-				>
-					GitHub
-				</a>
+					{text.headline}
+				</h1>
+				<p class="max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+					{text.intro}
+				</p>
+				<div class="flex flex-wrap gap-4 pt-1">
+					<a
+						href={`${routePrefix}/portfolio`}
+						class="rounded-md bg-green-400 px-6 py-3 font-semibold text-zinc-900 transition-colors duration-200 hover:bg-green-300"
+					>
+						{text.projects}
+					</a>
+					<a
+						href={`${routePrefix}/contact`}
+						class="rounded-md border border-slate-600 px-6 py-3 font-semibold text-slate-200 transition-colors duration-200 hover:border-green-400 hover:text-green-400"
+					>
+						{text.work}
+					</a>
+				</div>
 			</div>
-			<p class="text-slate-400">
-				{text.emailPrompt}{' '}
-				<a
-					href="mailto:domen@domenkoder.com"
-					class="text-slate-200 underline decoration-slate-500 underline-offset-4 hover:text-green-400 transition-colors duration-200"
+
+			<div
+				class="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] font-mono text-sm sm:text-[15px]"
+			>
+				<div
+					class="flex items-center gap-2 border-b border-white/10 px-4 py-3 text-xs text-slate-400"
 				>
-					domen@domenkoder.com
-				</a>
+					<span class="flex gap-1.5" aria-hidden="true">
+						<span class="size-2.5 rounded-full bg-slate-600"></span>
+						<span class="size-2.5 rounded-full bg-slate-600"></span>
+						<span class="size-2.5 rounded-full bg-slate-600"></span>
+					</span>
+					<span class="ml-auto">{text.terminalTitle}</span>
+				</div>
+				<div class="space-y-4 p-5 leading-relaxed sm:p-6">
+					{
+						text.terminal.map(([cmd, out], i) => (
+							<div>
+								<p class="text-green-400">$ {cmd}</p>
+								<p
+									class={
+										i === text.terminal.length - 1
+											? 'text-slate-100'
+											: 'text-slate-300'
+									}
+								>
+									{out}
+									{i === text.terminal.length - 1 && (
+										<span
+											class="ml-1 inline-block h-4 w-2 translate-y-0.5 bg-green-400 motion-safe:animate-pulse"
+											aria-hidden="true"
+										/>
+									)}
+								</p>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="pb-20">
+			<p class="font-mono text-sm tracking-[0.12em] text-slate-400 uppercase">
+				// {text.featured.label}
 			</p>
-		</div>
+			<a
+				href={`${routePrefix}/projects/pgd-tolmin`}
+				class="group mt-4 grid overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-colors duration-200 hover:border-green-400/60 md:grid-cols-2"
+			>
+				<img
+					src="/projects/pgd-tolmin.si.webp"
+					alt="PGD Tolmin"
+					width="1200"
+					height="750"
+					loading="lazy"
+					decoding="async"
+					class="h-full w-full object-cover object-top"
+				/>
+				<div class="flex flex-col justify-center gap-3 p-6 sm:p-8">
+					<h2 class="text-3xl font-bold text-slate-100">PGD Tolmin</h2>
+					<p class="text-slate-300">{projectDescription}</p>
+					<p class="font-mono text-sm text-slate-400">Astro · Tailwind CSS</p>
+					<span
+						class="font-mono text-green-400 transition-transform duration-200 group-hover:translate-x-1"
+					>
+						{text.featured.cta} →
+					</span>
+				</div>
+			</a>
+		</section>
 	</main>
 </Layout>

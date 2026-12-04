@@ -14,14 +14,19 @@ export const ui = {
 			description:
 				'Domen Koder is a software engineering student available for freelance web projects, collaborations, and software engineering opportunities.',
 			basedIn: 'Based in Slovenia 🇸🇮',
-			greeting: "Hi, I'm Domen.",
+			headline: 'Fast websites, built with care.',
 			intro:
-				'Software engineering student — building for the web, tinkering with Linux, and learning how everything works under the hood.',
-			availability:
-				'Currently available for freelance projects and software engineering opportunities.',
+				"I'm Domen, a software engineering student. I build websites for clubs and small businesses, tinker with Linux, and learn how things work under the hood.",
 			projects: 'See my projects',
 			work: 'Work with me',
-			emailPrompt: 'Prefer email? Reach me directly at',
+			terminalTitle: '~/domen',
+			terminal: [
+				['whoami', 'domen koder'],
+				['cat role.txt', 'student, web developer'],
+				['ls skills/', 'astro  tailwind  typescript  c  c++  linux'],
+				['status', '● available for projects'],
+			],
+			featured: { label: 'Featured project', cta: 'Read the case study' },
 		},
 		about: {
 			title: 'About me | Domen Koder',
@@ -225,14 +230,19 @@ export const ui = {
 			description:
 				'Domen Koder je programer, ki je na voljo za spletne projekte, sodelovanja in priložnosti na področju razvoja programske opreme.',
 			basedIn: 'Iz Slovenije 🇸🇮',
-			greeting: 'Živjo, sem Domen.',
+			headline: 'Hitre spletne strani, narejene s skrbjo.',
 			intro:
-				'Dijak, ki ustvarja za splet, raziskuje Linux in se uči, kako stvari delujejo v ozadju.',
-			availability:
-				'Trenutno sem na voljo za samostojne projekte in priložnosti na področju razvoja programske opreme ter spletnih strani.',
+				'Sem Domen, dijak iz Slovenije. Gradim spletne strani za društva in manjša podjetja, raziskujem Linux in se učim, kako stvari delujejo v ozadju.',
 			projects: 'Oglej si moje projekte',
 			work: 'Stopi v stik z mano',
-			emailPrompt: 'Raje pišeš po e-pošti? Piši mi na',
+			terminalTitle: '~/domen',
+			terminal: [
+				['whoami', 'domen koder'],
+				['cat vloga.txt', 'dijak, spletni razvijalec'],
+				['ls znanja/', 'astro  tailwind  typescript  c  c++  linux'],
+				['status', '● na voljo za projekte'],
+			],
+			featured: { label: 'Izbrani projekt', cta: 'Preberi študijo primera' },
 		},
 		about: {
 			title: 'O meni | Domen Koder',

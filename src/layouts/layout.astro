@@ -4,22 +4,39 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 const locale =
 	Astro.props.lang ?? (Astro.url.pathname.startsWith('/sl') ? 'sl' : 'en');
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical: canonicalProp } = Astro.props;
+const path = Astro.url.pathname;
+const stripped = path.replace(/^\/sl(?=\/|$)/, '').replace(/\/+$/, '') || '/';
+const enUrl = new URL(stripped, Astro.site).href;
+const slUrl = new URL(`/sl${stripped === '/' ? '' : stripped}`, Astro.site).href;
+const hasAlternates = !stripped.startsWith('/blog') && stripped !== '/404';
+const canonical =
+	canonicalProp ?? (locale === 'sl' ? slUrl : enUrl);
 ---
 
 <html lang={locale}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/png" href="/icons/avatar.png" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		{canonical && <link rel="canonical" href={canonical} />}
+		<link rel="canonical" href={canonical} />
+		{
+			hasAlternates && (
+				<>
+					<link rel="alternate" hreflang="en" href={enUrl} />
+					<link rel="alternate" hreflang="sl" href={slUrl} />
+					<link rel="alternate" hreflang="x-default" href={enUrl} />
+				</>
+			)
+		}
 		<!-- Open Graph -->
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		{canonical && <meta property="og:url" content={canonical} />}
+		<meta property="og:url" content={canonical} />
 		<meta
 			property="og:image"
 			content="https://domenkoder.com/icons/avatar.png"
@@ -28,7 +45,7 @@ const { title, description, canonical } = Astro.props;
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		{canonical && <meta name="twitter:url" content={canonical} />}
+		<meta name="twitter:url" content={canonical} />
 		<meta
 			name="twitter:image"
 			content="https://domenkoder.com/icons/avatar.png"
