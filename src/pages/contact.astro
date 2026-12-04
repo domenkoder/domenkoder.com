@@ -11,7 +11,7 @@ const canonical = `https://domenkoder.com${isSlovenian ? '/sl' : ''}/contact`;
 ---
 
 <Layout {title} {description} {canonical}>
-	<main class="max-w-2xl mx-auto px-4 sm:px-6 py-10 flex-grow">
+	<main id="main-content" tabindex="-1" class="max-w-2xl mx-auto px-4 sm:px-6 py-10 grow">
 		<section class="space-y-6">
 			<p class="text-green-400 text-sm tracking-widest uppercase font-semibold">
 				{text.available}
@@ -32,7 +32,7 @@ const canonical = `https://domenkoder.com${isSlovenian ? '/sl' : ''}/contact`;
 					</p>
 					<a
 						href="mailto:domen@domenkoder.com"
-						class="block text-white font-semibold break-words hover:text-green-400 transition-colors duration-200"
+						class="block text-white font-semibold wrap-break-word hover:text-green-400 transition-colors duration-200"
 					>
 						domen@domenkoder.com
 					</a>

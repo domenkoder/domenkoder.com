@@ -12,7 +12,7 @@ const portfolioHref = `${isSlovenian ? '/sl' : ''}/portfolio`;
 ---
 
 <Layout {title} {description} {canonical}>
-	<main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+	<main id="main-content" tabindex="-1" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-10">
 		<a
 			href={portfolioHref}
 			class="text-slate-300 hover:text-white transition-colors duration-200"
@@ -35,9 +35,12 @@ const portfolioHref = `${isSlovenian ? '/sl' : ''}/portfolio`;
 		>
 			<img
 				src="/projects/pgd-tolmin.si.png"
-				alt="PGD Tolmin website"
+				alt={text.imageAlt}
 				class="w-full object-cover"
 			/>
+			<figcaption class="border-t border-zinc-600/50 px-4 py-3 text-sm text-slate-400">
+				{text.imageCaption}
+			</figcaption>
 		</figure>
 
 		<div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
@@ -62,21 +65,19 @@ const portfolioHref = `${isSlovenian ? '/sl' : ''}/portfolio`;
 
 				<section class="space-y-3">
 					<h2 class="text-2xl font-semibold text-white">
-						{text.workedOn}
+						{text.completedWork}
 					</h2>
 					<ul class="list-disc space-y-2 pl-5 text-slate-300 leading-relaxed">
-						<li>
-							{text.body.workedOn[0]}
-						</li>
-						<li>
-							{text.body.workedOn[1]}
-						</li>
-						<li>
-							{text.body.workedOn[2]}
-						</li>
-						<li>
-							{text.body.workedOn[3]}
-						</li>
+						{text.body.completedWork.map((item) => <li>{item}</li>)}
+					</ul>
+				</section>
+
+				<section class="space-y-3">
+					<h2 class="text-2xl font-semibold text-white">
+						{text.plannedNextSteps}
+					</h2>
+					<ul class="list-disc space-y-2 pl-5 text-slate-300 leading-relaxed">
+						{text.body.plannedNextSteps.map((item) => <li>{item}</li>)}
 					</ul>
 				</section>
 
@@ -136,7 +137,7 @@ const portfolioHref = `${isSlovenian ? '/sl' : ''}/portfolio`;
 					<h2 class="text-sm text-slate-400 uppercase tracking-widest">
 						{text.status}
 					</h2>
-					<p class="text-green-300 font-semibold">{text.statusValue}</p>
+					<p class="text-sky-300 font-semibold">{text.statusValue}</p>
 				</div>
 				<div class="space-y-2">
 					<h2 class="text-sm text-slate-400 uppercase tracking-widest">
@@ -157,7 +158,7 @@ const portfolioHref = `${isSlovenian ? '/sl' : ''}/portfolio`;
 						rel="noopener noreferrer"
 						class="bg-green-400 text-zinc-900 text-center font-semibold px-4 py-2 rounded-lg hover:bg-green-300 transition-colors duration-200"
 					>
-						{text.viewLive}
+						{text.viewStaging}
 					</a>
 					<a
 						href="https://github.com/domenkoder/pgd-tolmin.si"

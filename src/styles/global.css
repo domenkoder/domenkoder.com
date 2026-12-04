@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
-@plugin "@tailwindcss/typography";
-
 @theme {
 	--font-heading: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;

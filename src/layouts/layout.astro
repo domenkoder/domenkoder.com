@@ -9,7 +9,7 @@ const path = Astro.url.pathname;
 const stripped = path.replace(/^\/sl(?=\/|$)/, '').replace(/\/+$/, '') || '/';
 const enUrl = new URL(stripped, Astro.site).href;
 const slUrl = new URL(`/sl${stripped === '/' ? '' : stripped}`, Astro.site).href;
-const hasAlternates = !stripped.startsWith('/blog') && stripped !== '/404';
+const hasAlternates = stripped !== '/404';
 const canonical =
 	canonicalProp ?? (locale === 'sl' ? slUrl : enUrl);
 ---
@@ -53,6 +53,12 @@ const canonical =
 	<body
 		class="bg-zinc-800 flex flex-col min-h-screen text-green-400 font-heading"
 	>
+		<a
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-md focus:bg-green-400 focus:px-4 focus:py-3 focus:font-semibold focus:text-zinc-900 focus:outline-2 focus:outline-offset-2 focus:outline-white"
+		>
+			{locale === 'sl' ? 'Preskoči na glavno vsebino' : 'Skip to main content'}
+		</a>
 		<Navbar />
 		<div class="flex-1 pt-16">
 			<slot />

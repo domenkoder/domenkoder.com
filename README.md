@@ -6,9 +6,7 @@ My personal portfolio website — built with Astro and Tailwind CSS.
 
 - [Astro](https://astro.build) — static site generator
 - [Tailwind CSS](https://tailwindcss.com) — utility-first styling
-- [MDX](https://mdxjs.com) — blog posts
-- [Giscus](https://giscus.app) — blog comments via GitHub Discussions
-- [Cloudflare Pages](https://pages.cloudflare.com) — hosting and deployment
+- [Cloudflare Workers](https://workers.cloudflare.com) — hosting and deployment
 
 ## Pages
 
@@ -18,9 +16,8 @@ My personal portfolio website — built with Astro and Tailwind CSS.
 | `/portfolio` | Projects showcase         |
 | `/skills`    | Technical and soft skills |
 | `/about`     | About me                  |
-| `/blog`      | Blog posts written in MDX |
 | `/404`       | Custom 404 page           |
 
 ## Deployment
 
-The site is deployed on Cloudflare Pages. Every push to `main` triggers an automatic deployment.
+The site is built as a static Astro site and served by a Cloudflare Worker from the generated `dist/` directory.

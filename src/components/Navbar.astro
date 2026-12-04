@@ -4,7 +4,6 @@ import { ui, type Locale } from '../i18n/ui';
 const prefix = locale === 'sl' ? '/sl' : '';
 const labels = ui[locale as Locale].nav;
 const navLinks = [
-	// { href: `${prefix}/blog`, label: labels.blog },
 	{ href: `${prefix}/portfolio`, label: labels.portfolio },
 	{ href: `${prefix}/skills`, label: labels.skills },
 	{ href: `${prefix}/about`, label: labels.about },
@@ -12,8 +11,16 @@ const navLinks = [
 ];
 const language = locale === 'sl' ? 'EN 🇬🇧' : 'SL 🇸🇮';
 const currentPath = Astro.url.pathname;
+const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
+const normalizedCurrentPath = normalizePath(currentPath);
+const isNotFoundPage =
+	normalizedCurrentPath === '/404' || normalizedCurrentPath === '/404.html';
 const languageHref =
-	locale === 'sl'
+	isNotFoundPage
+		? locale === 'sl'
+			? '/'
+			: '/sl'
+		: locale === 'sl'
 		? currentPath.replace(/^\/sl(?=\/|$)/, '') || '/'
 		: `/sl${currentPath === '/' ? '' : currentPath}`;
 ---
@@ -37,11 +44,12 @@ const languageHref =
 				navLinks.map(({ href, label }) => (
 					<a
 						href={href}
+						aria-current={normalizedCurrentPath === normalizePath(href) ? 'page' : undefined}
 						class={`transition-colors duration-200 ${
-							currentPath === href
+							normalizedCurrentPath === normalizePath(href)
 								? 'text-white font-semibold'
 								: 'text-green-400 hover:text-white'
-						}`}
+						} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-300`}
 					>
 						{label}
 					</a>
@@ -50,7 +58,7 @@ const languageHref =
 			<a
 				href={languageHref}
 				data-language-toggle
-				class="border border-green-400/70 px-3 py-1 rounded-md text-sm text-green-400 hover:bg-green-400 hover:text-zinc-900 transition-colors duration-200"
+				class="border border-green-400/70 px-3 py-1 rounded-md text-sm text-green-400 hover:bg-green-400 hover:text-zinc-900 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-300"
 			>
 				{language}
 			</a>
@@ -59,9 +67,12 @@ const languageHref =
 		<!-- Mobile menu button -->
 		<button
 			id="menuButton"
-			aria-label="Toggle menu"
+			aria-label={labels.openMenu}
 			aria-expanded="false"
-			class="md:hidden text-green-400 hover:text-white transition-colors duration-200 focus:outline-none"
+			aria-controls="mobileMenu"
+			data-open-label={labels.openMenu}
+			data-close-label={labels.closeMenu}
+			class="md:hidden text-green-400 hover:text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-300"
 		>
 			<svg
 				id="menuIcon"
@@ -82,6 +93,8 @@ const languageHref =
 	<!-- Mobile dropdown -->
 	<div
 		id="mobileMenu"
+		aria-hidden="true"
+		inert
 		class="md:hidden overflow-hidden max-h-0 transition-all duration-300 ease-in-out"
 	>
 		<div
@@ -91,11 +104,12 @@ const languageHref =
 				navLinks.map(({ href, label }) => (
 					<a
 						href={href}
+						aria-current={normalizedCurrentPath === normalizePath(href) ? 'page' : undefined}
 						class={`px-3 py-2 rounded-lg transition-colors duration-200 ${
-							currentPath === href
+							normalizedCurrentPath === normalizePath(href)
 								? 'text-white font-semibold bg-slate-700/50'
 								: 'text-green-400 hover:text-white hover:bg-slate-700/30'
-						}`}
+						} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-300`}
 					>
 						{label}
 					</a>
@@ -104,7 +118,7 @@ const languageHref =
 			<a
 				href={languageHref}
 				data-language-toggle
-				class="px-3 py-2 rounded-lg text-green-400 hover:text-white hover:bg-slate-700/30"
+				class="px-3 py-2 rounded-lg text-green-400 hover:text-white hover:bg-slate-700/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-300"
 			>
 				{language}
 			</a>
@@ -144,21 +158,58 @@ const languageHref =
 	const menuButton = document.getElementById('menuButton');
 	const mobileMenu = document.getElementById('mobileMenu');
 	const menuIcon = document.getElementById('menuIcon');
+	const navbar = document.getElementById('navbar');
 	const OPEN_PATH = 'M6 18L18 6M6 6l12 12';
 	const CLOSED_PATH = 'M4 6h16M4 12h16M4 18h16';
 	let menuOpen = false;
 
 	function setMenu(open: boolean) {
 		menuOpen = open;
-		menuButton?.setAttribute('aria-expanded', String(open));
+		if (menuButton) {
+			menuButton.setAttribute('aria-expanded', String(open));
+			const label = open
+				? menuButton.dataset.closeLabel
+				: menuButton.dataset.openLabel;
+			if (label) menuButton.setAttribute('aria-label', label);
+		}
 		const path = menuIcon?.querySelector('path');
 		if (path) path.setAttribute('d', open ? OPEN_PATH : CLOSED_PATH);
 		if (mobileMenu) {
 			mobileMenu.style.maxHeight = open ? `${mobileMenu.scrollHeight}px` : '0';
+			mobileMenu.setAttribute('aria-hidden', String(!open));
+			mobileMenu.toggleAttribute('inert', !open);
 		}
 	}
 
 	menuButton?.addEventListener('click', () => setMenu(!menuOpen));
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && menuOpen) {
+			setMenu(false);
+			menuButton?.focus();
+		}
+	});
+
+	document.addEventListener('pointerdown', (event) => {
+		if (
+			menuOpen &&
+			event.target instanceof Node &&
+			navbar &&
+			!navbar.contains(event.target)
+		) {
+			setMenu(false);
+		}
+	});
+
+	navbar?.addEventListener('focusout', (event) => {
+		if (
+			menuOpen &&
+			(!(event.relatedTarget instanceof Node) ||
+				!navbar.contains(event.relatedTarget))
+		) {
+			setMenu(false);
+		}
+	});
 
 	// Close on nav link click
 	mobileMenu?.querySelectorAll('a').forEach((link) => {
@@ -167,7 +218,6 @@ const languageHref =
 
 	// Hide on scroll down, show on scroll up
 	let lastScrollY = 0;
-	const navbar = document.getElementById('navbar');
 	window.addEventListener('scroll', () => {
 		const currentScrollY = window.scrollY;
 		if (navbar) {

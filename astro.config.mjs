@@ -3,8 +3,6 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
-import mdx from '@astrojs/mdx';
-
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
@@ -13,5 +11,9 @@ export default defineConfig({
 		plugins: [tailwindcss()],
 	},
 	site: 'https://domenkoder.com',
-	integrations: [mdx(), sitemap()],
+	integrations: [
+		sitemap({
+			filter: (page) => !/(?:^|\/)404\/?$/.test(new URL(page).pathname),
+		}),
+	],
 });
