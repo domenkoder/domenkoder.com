@@ -1,23 +1,18 @@
 # domenkoder.com
 
-My personal portfolio website — built with Astro and Tailwind CSS.
+Source code for my personal website.
 
-## Stack
+## Built with
 
-- [Astro](https://astro.build) — static site generator
-- [Tailwind CSS](https://tailwindcss.com) — utility-first styling
-- [Cloudflare Workers](https://workers.cloudflare.com) — hosting and deployment
+- [Astro](https://astro.build)
+- [Tailwind CSS](https://tailwindcss.com)
+- [Cloudflare Workers](https://workers.cloudflare.com)
 
-## Pages
+## Project structure
 
-| Route        | Description               |
-| ------------ | ------------------------- |
-| `/`          | Landing page              |
-| `/portfolio` | Projects showcase         |
-| `/skills`    | Technical and soft skills |
-| `/about`     | About me                  |
-| `/404`       | Custom 404 page           |
+- `src/pages/` — site pages and routes
+- `src/components/` — shared interface components
+- `src/i18n/ui.ts` — interface text and translations
+- `src/worker.ts` — Cloudflare Worker entry point
 
-## Deployment
-
-The site is built as a static Astro site and served by a Cloudflare Worker from the generated `dist/` directory.
+Astro builds the static site into `dist/`. The Worker serves those assets, with its settings in `wrangler.toml`.

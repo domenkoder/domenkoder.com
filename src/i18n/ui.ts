@@ -49,44 +49,40 @@ export const ui = {
 			},
 			student: 'Fourth-year student',
 			nowIntro: 'A snapshot of what I’m building and learning at the moment.',
+			nowUpdated: 'Updated December 2026',
 			now: [
+				'🔧 Working on moving the PGD Tolmin site from its prototype to WordPress',
 				'🔨 Building and expanding my homelab',
-				'📖 Going deeper into low-level programming and OS internals',
 				'🌍 Improving my German (currently A2)',
+				'🧩 Practicing speedcubing',
 			],
 			interests: [
-				'Operating Systems & Linux',
-				'Homelabbing & Networking',
-				'Low-level & Open Source',
-				'Firefighting',
-				'Book reading',
-				'Language Learning',
+				{ icon: '🖥️', label: 'Operating Systems & Linux' },
+				{ icon: '🔧', label: 'Homelabbing & Networking' },
+				{ icon: '⚙️', label: 'Low-level & Open Source' },
+				{ icon: '🚒', label: 'Firefighting' },
+				{ icon: '📚', label: 'Book reading' },
+				{ icon: '🌍', label: 'Language Learning' },
 			],
-			experienceDescriptions: [
-				'Completed through the Erasmus+ program. Developed a full-stack Laravel application for tracking tasks within the company.',
-				'Provided IT support and assisted with system administration, while modernizing a legacy Java application for current Android devices.',
-			],
-			experienceCompanies: [
-				'El Primero de la Lista S.L.',
-				'Osnovna šola Franceta Bevka Tolmin',
-			],
-			experienceDates: ['Mar 2026 - Apr 2026', 'Feb 2025 - Mar 2025'],
-			interestItems: [
-				'Operating Systems & Linux',
-				'Homelabbing & Networking',
-				'Low-level & Open Source',
-				'Firefighting',
-				'Book reading',
-				'Language Learning',
-			],
-			experienceRoles: ['Software Engineer', 'System Administrator'],
-			experienceTypes: [
-				'Practical training with an employer (PUD)',
-				'Practical training with an employer (PUD)',
-			],
-			locations: [
-				'Córdoba, Andalusia, Spain · On-site',
-				'Tolmin, Slovenia · On-site',
+			experience: [
+				{
+					role: 'Software Engineer',
+					type: 'Practical training with an employer (PUD)',
+					company: 'El Primero de la Lista S.L.',
+					date: 'Mar 2026 - Apr 2026',
+					location: 'Córdoba, Andalusia, Spain · On-site',
+					description:
+						'Completed through the Erasmus+ program. Developed a full-stack Laravel application for tracking tasks within the company.',
+				},
+				{
+					role: 'System Administrator',
+					type: 'Practical training with an employer (PUD)',
+					company: 'Osnovna šola Franceta Bevka Tolmin',
+					date: 'Feb 2025 - Mar 2025',
+					location: 'Tolmin, Slovenia · On-site',
+					description:
+						'Provided IT support and assisted with system administration, while modernizing a legacy Java application for current Android devices.',
+				},
 			],
 		},
 		contact: {
@@ -150,8 +146,11 @@ export const ui = {
 			stagingPrototype: 'View staging prototype',
 			source: 'Source code',
 			liveDemo: 'Live demo',
+			projectImageAlts: [
+				'Screenshot of the PGD Tolmin website staging prototype',
+				'Rayforge, a C++ raycasting project',
+			],
 			projectDescriptions: [
-				'A staging prototype for the Tolmin Volunteer Fire Department, focused on clearer public information and planned for migration to WordPress.',
 				'A C++ raycasting project exploring first-person rendering and the fundamentals of a game engine.',
 			],
 			status: { live: 'Live', inProgress: 'In progress', archived: 'Archived' },
@@ -263,44 +262,40 @@ export const ui = {
 			},
 			student: 'Dijak četrtega letnika',
 			nowIntro: 'Kratek pregled tega, kar trenutno gradim in se učim.',
+			nowUpdated: 'Posodobljeno: december 2026',
 			now: [
+				'🔧 Delam na prehodu spletne strani PGD Tolmin s prototipa na WordPress',
 				'🔨 Gradim in širim domači laboratorij',
-				'📖 Poglobljeno raziskujem nizkonivojsko programiranje in notranjost operacijskih sistemov',
 				'🌍 Izboljšujem znanje nemščine (trenutno A2)',
+				'🧩 Vadim hitro sestavljanje Rubikove kocke',
 			],
 			interests: [
-				'Operacijski sistemi in Linux',
-				'Domači strežniki in omrežja',
-				'Nizkonivojsko programiranje in odprta koda',
-				'Gasilstvo',
-				'Branje knjig',
-				'Učenje jezikov',
+				{ icon: '🖥️', label: 'Operacijski sistemi in Linux' },
+				{ icon: '🔧', label: 'Domači strežniki in omrežja' },
+				{ icon: '⚙️', label: 'Nizkonivojsko programiranje in odprta koda' },
+				{ icon: '🚒', label: 'Gasilstvo' },
+				{ icon: '📚', label: 'Branje knjig' },
+				{ icon: '🌍', label: 'Učenje jezikov' },
 			],
-			experienceDescriptions: [
-				'Praksa je potekala v okviru programa Erasmus+. Razvil sem Laravelovo aplikacijo za spremljanje nalog v podjetju.',
-				'Zagotavljal sem IT-podporo in pomagal pri sistemski administraciji ter posodobil staro aplikacijo Java za sodobne naprave Android.',
-			],
-			experienceCompanies: [
-				'El Primero de la Lista S.L.',
-				'Osnovna šola Franceta Bevka Tolmin',
-			],
-			experienceDates: ['Mar 2026 - Apr 2026', 'Feb 2025 - Mar 2025'],
-			interestItems: [
-				'Operacijski sistemi in Linux',
-				'Domači strežniki in omrežja',
-				'Nizkonivojsko programiranje in odprta koda',
-				'Gasilstvo',
-				'Branje knjig',
-				'Učenje jezikov',
-			],
-			experienceRoles: ['Razvoj programske opreme', 'Sistemska administracija'],
-			experienceTypes: [
-				'Praktično usposabljanje pri delodajalcu (PUD)',
-				'Praktično usposabljanje pri delodajalcu (PUD)',
-			],
-			locations: [
-				'Córdoba, Andaluzija, Španija · Na lokaciji',
-				'Tolmin, Slovenija · Na lokaciji',
+			experience: [
+				{
+					role: 'Razvoj programske opreme',
+					type: 'Praktično usposabljanje pri delodajalcu (PUD)',
+					company: 'El Primero de la Lista S.L.',
+					date: 'Mar 2026 - Apr 2026',
+					location: 'Córdoba, Andaluzija, Španija · Na lokaciji',
+					description:
+						'Praksa je potekala v okviru programa Erasmus+. Razvil sem Laravelovo aplikacijo za spremljanje nalog v podjetju.',
+				},
+				{
+					role: 'Sistemska administracija',
+					type: 'Praktično usposabljanje pri delodajalcu (PUD)',
+					company: 'Osnovna šola Franceta Bevka Tolmin',
+					date: 'Feb 2025 - Mar 2025',
+					location: 'Tolmin, Slovenija · Na lokaciji',
+					description:
+						'Zagotavljal sem IT-podporo in pomagal pri sistemski administraciji ter posodobil staro aplikacijo Java za sodobne naprave Android.',
+				},
 			],
 		},
 		contact: {
@@ -364,8 +359,11 @@ export const ui = {
 			stagingPrototype: 'Odpri preizkusni prototip',
 			source: 'Izvorna koda',
 			liveDemo: 'Odpri spletno stran',
+			projectImageAlts: [
+				'Posnetek prototipa spletne strani PGD Tolmin v testnem okolju',
+				'Rayforge, projekt raycastinga v C++',
+			],
 			projectDescriptions: [
-				'Preizkusna različica za Prostovoljno gasilsko društvo Tolmin, namenjena jasnejši predstavitvi informacij in pripravi migracije na WordPress.',
 				'Projekt raycastinga v C++, ki raziskuje prvoosebno izrisovanje in osnove igralnega pogona.',
 			],
 			status: { live: 'V živo', inProgress: 'V delu', archived: 'Arhiviran' },

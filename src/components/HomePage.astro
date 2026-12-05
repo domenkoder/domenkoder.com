@@ -10,7 +10,9 @@ const { locale } = Astro.props;
 const text = ui[locale].home;
 const { title, description } = text;
 const routePrefix = locale === 'sl' ? '/sl' : '';
-const projectDescription = ui[locale].portfolio.projectDescriptions[1];
+const portfolioText = ui[locale].portfolio;
+const projectDescription = portfolioText.featuredDescription;
+const projectImageAlt = portfolioText.projectImageAlts[0];
 ---
 
 <Layout lang={locale} {title} {description}>
@@ -96,7 +98,7 @@ const projectDescription = ui[locale].portfolio.projectDescriptions[1];
 			>
 				<img
 					src="/projects/pgd-tolmin.si.webp"
-					alt="PGD Tolmin"
+					alt={projectImageAlt}
 					width="1200"
 					height="750"
 					loading="lazy"
